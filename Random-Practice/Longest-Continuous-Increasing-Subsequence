@@ -8,8 +8,10 @@ Topic: Arrays
 Approach:
 Traverse the array and compare the current element
 with the previous element.
-Maintain a count of consecutive increasing elements
-and update the maximum length.
+If the current element is strictly greater, increment
+the count.
+Otherwise, reset the count to 1.
+Maintain the maximum length throughout the traversal.
 
 Time Complexity: O(n)
 Space Complexity: O(1)
