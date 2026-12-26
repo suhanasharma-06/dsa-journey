@@ -1,0 +1,34 @@
+/*
+Problem: Max Consecutive Ones
+Platform: LeetCode
+Problem Number: 485
+Difficulty: Easy
+Topic: Arrays
+
+Approach:
+Traverse the binary array and count consecutive ones.
+Reset the count whenever zero is encountered.
+Maintain the maximum count throughout the traversal.
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+    public int findMaxConsecutiveOnes(int[] nums) {
+        int count =0;
+        int maxCount=0;
+
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]==1){
+                count++;
+                maxCount=Math.max(maxCount,count);
+            }
+            else{
+                count=0;
+            }
+        }
+
+            return(maxCount);
+        }
+}

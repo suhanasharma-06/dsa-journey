@@ -1,0 +1,35 @@
+/*
+Problem: Longest Continuous Increasing Subsequence
+Platform: LeetCode
+Problem Number: 674
+Difficulty: Easy
+Topic: Arrays
+
+Approach:
+Traverse the array and compare the current element
+with the previous element.
+Maintain a count of consecutive increasing elements
+and update the maximum length.
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+    public int findLengthOfLCIS(int[] nums) {
+        int count =1;
+        int maxCount =1;
+
+        for(int i=1;i<nums.length;i++){
+            if(nums[i]>nums[i-1]){
+                count++;
+                maxCount=Math.max(maxCount,count);
+            }
+            else{
+                count=1;
+            }
+
+        }
+        return(maxCount);
+    }
+}

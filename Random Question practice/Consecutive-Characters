@@ -1,0 +1,35 @@
+/*
+Problem: Consecutive Characters
+Platform: LeetCode
+Problem Number: 1446
+Difficulty: Easy
+Topic: Strings
+
+Approach:
+Traverse the string and compare consecutive characters.
+Maintain a count of repeating characters and update
+the maximum count whenever a longer sequence is found.
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+    public int maxPower(String s) {
+        int count =1;
+        int maxCount=1;
+
+        for(int i =1;i<s.length();i++){
+            if(s.charAt(i)==s.charAt(i-1)){
+                count++;
+               
+            }
+            else{
+                count=1;
+            }
+             maxCount=Math.max(maxCount,count);
+        }
+        return(maxCount);
+
+    }
+}
