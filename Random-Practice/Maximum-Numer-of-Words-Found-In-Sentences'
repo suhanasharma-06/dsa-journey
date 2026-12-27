@@ -1,0 +1,41 @@
+
+/*
+Problem: Maximum Number of Words Found in Sentences
+Platform: LeetCode
+Problem Number: 2114
+Difficulty: Easy
+Topic: Strings, Arrays, Traversal
+
+Approach:
+Traverse each sentence in the array.
+Use split(" ") to divide the sentence into words.
+Count the words using the length of the resulting array.
+Maintain the maximum word count.
+
+Time Complexity: O(n * k)
+Space Complexity: O(k)
+
+Where:
+n = Number of sentences
+k = Maximum length of a sentence
+*/
+
+class Solution {
+    public int mostWordsFound(String[] sentences) {
+
+        int maxCount = 0;
+
+        for (int i = 0; i < sentences.length; i++) {
+
+            String[] words = sentences[i].split(" ");
+
+            int count = words.length;
+
+            if (count > maxCount) {
+                maxCount = count;
+            }
+        }
+
+        return maxCount;
+    }
+}

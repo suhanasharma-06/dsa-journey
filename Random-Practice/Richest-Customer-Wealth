@@ -1,0 +1,37 @@
+/*
+Problem: Richest Customer Wealth
+Platform: LeetCode
+Problem Number: 1672
+Difficulty: Easy
+Topic: 2D Arrays, Nested Loops
+
+Approach:
+Traverse each customer's bank accounts using nested loops.
+Calculate the total wealth of each customer and maintain
+the maximum wealth found.
+
+Time Complexity: O(m * n)
+Space Complexity: O(1)
+*/
+
+class Solution {
+    public int maximumWealth(int[][] accounts) {
+
+        int maxWealth = 0;
+
+        for (int i = 0; i < accounts.length; i++) {
+
+            int sum = 0;
+
+            for (int j = 0; j < accounts[i].length; j++) {
+                sum += accounts[i][j];
+            }
+
+            if (sum > maxWealth) {
+                maxWealth = sum;
+            }
+        }
+
+        return maxWealth;
+    }
+}
